@@ -210,6 +210,30 @@ pub struct FileDiff {
     pub hunks: Vec<DiffHunk>,
 }
 
+/// A single entry in the working directory status.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct StatusEntry {
+    /// Path of the file relative to the working directory root.
+    pub path: String,
+    /// Previous path for renamed entries.
+    pub old_path: Option<String>,
+    /// The kind of change.
+    pub status: FileStatus,
+    /// Whether the file is untracked (not yet known to Git).
+    pub is_untracked: bool,
+}
+
+/// The full working directory status, split into staged and unstaged changes.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WorkingStatus {
+    /// Changes staged in the index, ready to commit.
+    pub staged: Vec<StatusEntry>,
+    /// Changes in the working tree not yet staged.
+    pub unstaged: Vec<StatusEntry>,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

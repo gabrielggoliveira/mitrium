@@ -126,7 +126,35 @@ pub fn file_changes(diff: &Diff<'_>) -> AppResult<(Vec<FileChange>, usize, usize
 /// Returns [`AppError::NotFound`] when the path was not changed by the commit.
 pub fn file_diff(repo: &Repository, commit: &Commit<'_>, path: &str) -> AppResult<FileDiff> {
     let diff = diff_commit_to_parent(repo, commit)?;
+    file_diff_from(&diff, path)
+}
 
+/// Build the unified diff for `path` between `HEAD` and the index (staged) or
+/// between the index and the working tree (unstaged).
+///
+/// # Errors
+///
+/// Returns [`AppError::NotFound`] when the path has no matching change.
+pub fn working_file_diff(repo: &Repository, path: &str, staged: bool) -> AppResult<FileDiff> {
+    let mut options = DiffOptions::new();
+    options.context_lines(3).include_untracked(true);
+
+    let diff = if staged {
+        let head_tree = match repo.head() {
+            Ok(head) => Some(head.peel_to_tree()?),
+            Err(_) => None,
+        };
+        repo.diff_tree_to_index(head_tree.as_ref(), None, Some(&mut options))?
+    } else {
+        options.recurse_untracked_dirs(true);
+        repo.diff_index_to_workdir(None, Some(&mut options))?
+    };
+
+    file_diff_from(&diff, path)
+}
+
+/// Find the delta for `path` within `diff` and build its [`FileDiff`].
+fn file_diff_from(diff: &Diff<'_>, path: &str) -> AppResult<FileDiff> {
     let count = diff.deltas().len();
     for index in 0..count {
         let delta = diff
@@ -154,7 +182,7 @@ pub fn file_diff(repo: &Repository, commit: &Commit<'_>, path: &str) -> AppResul
         let hunks = if is_binary {
             Vec::new()
         } else {
-            collect_hunks(&diff, index)?
+            collect_hunks(diff, index)?
         };
 
         return Ok(FileDiff {
@@ -167,7 +195,7 @@ pub fn file_diff(repo: &Repository, commit: &Commit<'_>, path: &str) -> AppResul
     }
 
     Err(AppError::NotFound(format!(
-        "file '{path}' was not changed by this commit"
+        "file '{path}' has no matching change in this diff"
     )))
 }
 

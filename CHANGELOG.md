@@ -23,3 +23,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add branch sidebar UI with create, rename, delete and checkout
 - feat: add commit details panel with metadata and changed-file stats
 - feat: add unified file diff viewer with added/removed line coloring
+- feat: add staging area status, stage/unstage and commit commands (backend)
