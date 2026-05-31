@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix: run fetch/pull/push off the main thread so blocking network I/O no
+  longer freezes the UI window
+
 ## [0.1.0] - 2026-05-31
 
 ### Added
