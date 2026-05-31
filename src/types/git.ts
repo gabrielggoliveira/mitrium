@@ -59,6 +59,44 @@ export interface CommitGraph {
   head: string | null;
 }
 
+/** The nature of a change to a file within a diff. */
+export type FileStatus =
+  | 'added'
+  | 'modified'
+  | 'deleted'
+  | 'renamed'
+  | 'copied'
+  | 'typechange'
+  | 'other';
+
+/** A single changed file with its line statistics. */
+export interface FileChange {
+  path: string;
+  oldPath: string | null;
+  status: FileStatus;
+  insertions: number;
+  deletions: number;
+  isBinary: boolean;
+}
+
+/** Full details of a single commit. */
+export interface CommitDetail {
+  id: string;
+  shortId: string;
+  summary: string;
+  body: string;
+  authorName: string;
+  authorEmail: string;
+  authorTimestampMs: number;
+  committerName: string;
+  committerEmail: string;
+  committerTimestampMs: number;
+  parents: string[];
+  files: FileChange[];
+  totalInsertions: number;
+  totalDeletions: number;
+}
+
 /** Information about a single branch (local or remote-tracking). */
 export interface BranchInfo {
   name: string;

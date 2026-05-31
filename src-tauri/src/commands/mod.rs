@@ -4,5 +4,6 @@
 //! the [`crate::git`] layer and return serializable [`crate::models`] types.
 
 pub mod branch;
+pub mod commit;
 pub mod graph;
 pub mod repository;

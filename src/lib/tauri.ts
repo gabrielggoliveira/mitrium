@@ -8,6 +8,7 @@ import { invoke } from '@tauri-apps/api/core';
 import type {
   AppError,
   BranchInfo,
+  CommitDetail,
   CommitGraph,
   ErrorKind,
   RepositoryInfo,
@@ -102,4 +103,9 @@ export function deleteBranch(name: string): Promise<void> {
 /** Check out a branch, updating the working tree and `HEAD`. */
 export function checkoutBranch(name: string): Promise<void> {
   return invoke('checkout_branch', { name });
+}
+
+/** Fetch full details for a commit by id. */
+export function commitDetails(id: string): Promise<CommitDetail> {
+  return invoke<CommitDetail>('commit_details', { id });
 }

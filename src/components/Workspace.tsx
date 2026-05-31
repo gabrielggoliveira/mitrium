@@ -2,6 +2,7 @@ import { ChevronLeft, GitBranch, RefreshCw } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { BranchSidebar } from '@/components/branches/BranchSidebar';
+import { CommitDetailsPanel } from '@/components/commit/CommitDetailsPanel';
 import { CommitGraph } from '@/components/graph/CommitGraph';
 import { Button } from '@/components/ui/button';
 import { useBranchStore } from '@/stores/branchStore';
@@ -76,6 +77,9 @@ export function Workspace(): JSX.Element {
         <main className="min-w-0 flex-1">
           <CommitGraph />
         </main>
+        <aside className="w-96 shrink-0 border-l border-border">
+          <CommitDetailsPanel />
+        </aside>
       </div>
     </div>
   );

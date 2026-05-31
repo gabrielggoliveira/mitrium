@@ -31,6 +31,7 @@ pub fn run() {
             commands::branch::rename_branch,
             commands::branch::delete_branch,
             commands::branch::checkout_branch,
+            commands::commit::commit_details,
         ])
         .run(tauri::generate_context!());
 

@@ -86,6 +86,78 @@ pub struct BranchInfo {
     pub target_id: Option<String>,
 }
 
+/// The nature of a change to a file within a diff.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum FileStatus {
+    /// The file was newly added.
+    Added,
+    /// The file content was modified.
+    Modified,
+    /// The file was deleted.
+    Deleted,
+    /// The file was renamed.
+    Renamed,
+    /// The file was copied.
+    Copied,
+    /// The file's type changed (e.g. file to symlink).
+    Typechange,
+    /// Any other or unknown change.
+    Other,
+}
+
+/// A single changed file with its line statistics.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FileChange {
+    /// Current path of the file.
+    pub path: String,
+    /// Previous path, for renames and copies.
+    pub old_path: Option<String>,
+    /// The kind of change.
+    pub status: FileStatus,
+    /// Number of inserted lines.
+    pub insertions: usize,
+    /// Number of deleted lines.
+    pub deletions: usize,
+    /// Whether the file is binary (no textual diff).
+    pub is_binary: bool,
+}
+
+/// Full details of a single commit.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CommitDetail {
+    /// Full commit hash.
+    pub id: String,
+    /// Abbreviated commit hash.
+    pub short_id: String,
+    /// First line of the commit message.
+    pub summary: String,
+    /// Remaining commit message body (may be empty).
+    pub body: String,
+    /// Author display name.
+    pub author_name: String,
+    /// Author email address.
+    pub author_email: String,
+    /// Author time in epoch milliseconds.
+    pub author_timestamp_ms: i64,
+    /// Committer display name.
+    pub committer_name: String,
+    /// Committer email address.
+    pub committer_email: String,
+    /// Committer time in epoch milliseconds.
+    pub committer_timestamp_ms: i64,
+    /// Parent commit hashes, in order.
+    pub parents: Vec<String>,
+    /// Files changed by this commit relative to its first parent.
+    pub files: Vec<FileChange>,
+    /// Total inserted lines across all files.
+    pub total_insertions: usize,
+    /// Total deleted lines across all files.
+    pub total_deletions: usize,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
