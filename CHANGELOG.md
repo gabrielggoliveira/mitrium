@@ -19,3 +19,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add welcome screen with open, clone and recent repositories UI
 - feat: add commit graph data fetching with reference decorations (backend)
 - feat: render the commit graph with branch lanes in SVG (frontend)
+- feat: add branch list, create, rename, delete and checkout commands (backend)

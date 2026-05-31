@@ -26,6 +26,11 @@ pub fn run() {
             commands::repository::clone_repository,
             commands::repository::current_repository,
             commands::graph::commit_graph,
+            commands::branch::list_branches,
+            commands::branch::create_branch,
+            commands::branch::rename_branch,
+            commands::branch::delete_branch,
+            commands::branch::checkout_branch,
         ])
         .run(tauri::generate_context!());
 

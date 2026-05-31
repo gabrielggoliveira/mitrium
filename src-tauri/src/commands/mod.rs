@@ -3,5 +3,6 @@
 //! Commands are thin adapters: they translate request arguments into calls to
 //! the [`crate::git`] layer and return serializable [`crate::models`] types.
 
+pub mod branch;
 pub mod graph;
 pub mod repository;

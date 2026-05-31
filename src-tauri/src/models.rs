@@ -64,6 +64,28 @@ pub struct CommitGraph {
     pub head: Option<String>,
 }
 
+/// Information about a single branch (local or remote-tracking).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BranchInfo {
+    /// Short branch name (e.g. `main` or `origin/main`).
+    pub name: String,
+    /// Fully-qualified reference name (e.g. `refs/heads/main`).
+    pub full_name: String,
+    /// Whether this branch is the currently checked-out `HEAD`.
+    pub is_head: bool,
+    /// Whether this is a remote-tracking branch.
+    pub is_remote: bool,
+    /// Upstream branch name, if the branch tracks one.
+    pub upstream: Option<String>,
+    /// Number of commits ahead of the upstream branch.
+    pub ahead: usize,
+    /// Number of commits behind the upstream branch.
+    pub behind: usize,
+    /// Hash of the commit the branch points to.
+    pub target_id: Option<String>,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
