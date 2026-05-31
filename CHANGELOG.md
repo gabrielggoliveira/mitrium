@@ -14,3 +14,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: configure ESLint, Prettier, rustfmt, clippy and EditorConfig
 - ci: add GitHub Actions workflow for lint, format, test and Tauri build
 - feat: add `AppError` type with serializable error kinds and conversions
+- feat: add repository open and clone backend commands with credential support
