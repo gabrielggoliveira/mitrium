@@ -20,6 +20,7 @@ const baseState: DiffState = {
   loading: false,
   error: null,
   load: vi.fn(async () => undefined),
+  loadWorking: vi.fn(async () => undefined),
 };
 
 let mockState: DiffState = baseState;

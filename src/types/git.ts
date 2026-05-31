@@ -59,6 +59,20 @@ export interface CommitGraph {
   head: string | null;
 }
 
+/** A single entry in the working directory status. */
+export interface StatusEntry {
+  path: string;
+  oldPath: string | null;
+  status: FileStatus;
+  isUntracked: boolean;
+}
+
+/** The working directory status, split into staged and unstaged changes. */
+export interface WorkingStatus {
+  staged: StatusEntry[];
+  unstaged: StatusEntry[];
+}
+
 /** The role of a single line within a unified diff. */
 export type DiffLineKind = 'context' | 'addition' | 'deletion';
 

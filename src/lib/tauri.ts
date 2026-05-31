@@ -13,6 +13,7 @@ import type {
   ErrorKind,
   FileDiff,
   RepositoryInfo,
+  WorkingStatus,
 } from '@/types/git';
 
 const ERROR_KINDS: readonly ErrorKind[] = [
@@ -114,4 +115,42 @@ export function commitDetails(id: string): Promise<CommitDetail> {
 /** Fetch the unified diff for a single file within a commit. */
 export function fileDiff(commitId: string, path: string): Promise<FileDiff> {
   return invoke<FileDiff>('file_diff', { commitId, path });
+}
+
+/** Fetch the working directory status (staged and unstaged changes). */
+export function workingStatus(): Promise<WorkingStatus> {
+  return invoke<WorkingStatus>('working_status');
+}
+
+/** Stage a single file path. */
+export function stageFile(path: string): Promise<void> {
+  return invoke('stage_file', { path });
+}
+
+/** Stage all changes in the working tree. */
+export function stageAll(): Promise<void> {
+  return invoke('stage_all');
+}
+
+/** Unstage a single file path. */
+export function unstageFile(path: string): Promise<void> {
+  return invoke('unstage_file', { path });
+}
+
+/** Unstage all staged changes. */
+export function unstageAll(): Promise<void> {
+  return invoke('unstage_all');
+}
+
+/** Create a commit from the staged changes, returning the new commit id. */
+export function commitChanges(message: string): Promise<string> {
+  return invoke<string>('commit_changes', { message });
+}
+
+/** Fetch the unified diff for a working-tree file (staged or unstaged). */
+export function workingFileDiff(
+  path: string,
+  staged: boolean,
+): Promise<FileDiff> {
+  return invoke<FileDiff>('working_file_diff', { path, staged });
 }
