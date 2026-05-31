@@ -28,3 +28,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add fetch, pull and push with progress events (backend + frontend)
 - test: add backend integration tests covering the Git command layer and state
 - test: add Vitest unit tests for stores, helpers and UI components
+- docs: complete README with features, build instructions and contributing guide
