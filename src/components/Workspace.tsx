@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 
 import { BranchSidebar } from '@/components/branches/BranchSidebar';
 import { CommitDetailsPanel } from '@/components/commit/CommitDetailsPanel';
+import { DiffViewer } from '@/components/diff/DiffViewer';
 import { CommitGraph } from '@/components/graph/CommitGraph';
 import { Button } from '@/components/ui/button';
 import { useBranchStore } from '@/stores/branchStore';
@@ -74,8 +75,13 @@ export function Workspace(): JSX.Element {
         <aside className="w-64 shrink-0 border-r border-border">
           <BranchSidebar />
         </aside>
-        <main className="min-w-0 flex-1">
-          <CommitGraph />
+        <main className="flex min-w-0 flex-1 flex-col">
+          <div className="min-h-0 flex-[3] border-b border-border">
+            <CommitGraph />
+          </div>
+          <div className="min-h-0 flex-[2]">
+            <DiffViewer />
+          </div>
         </main>
         <aside className="w-96 shrink-0 border-l border-border">
           <CommitDetailsPanel />

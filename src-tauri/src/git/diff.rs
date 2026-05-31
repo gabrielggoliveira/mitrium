@@ -3,7 +3,7 @@
 use git2::{Commit, Delta, Diff, DiffOptions, Oid, Repository};
 
 use crate::error::{AppError, AppResult};
-use crate::models::{FileChange, FileStatus};
+use crate::models::{DiffHunk, DiffLine, DiffLineKind, FileChange, FileDiff, FileStatus};
 
 /// Map a libgit2 [`Delta`] status to the serializable [`FileStatus`].
 pub fn map_status(delta: Delta) -> FileStatus {
@@ -114,4 +114,101 @@ pub fn file_changes(diff: &Diff<'_>) -> AppResult<(Vec<FileChange>, usize, usize
     }
 
     Ok((files, total_insertions, total_deletions))
+}
+
+/// Build the unified diff for a single `path` changed by `commit`.
+///
+/// The file is matched against the new path (for additions, modifications and
+/// renames) or the old path (for deletions).
+///
+/// # Errors
+///
+/// Returns [`AppError::NotFound`] when the path was not changed by the commit.
+pub fn file_diff(repo: &Repository, commit: &Commit<'_>, path: &str) -> AppResult<FileDiff> {
+    let diff = diff_commit_to_parent(repo, commit)?;
+
+    let count = diff.deltas().len();
+    for index in 0..count {
+        let delta = diff
+            .get_delta(index)
+            .ok_or_else(|| AppError::Git("missing diff delta".into()))?;
+
+        let new_path = delta
+            .new_file()
+            .path()
+            .map(|p| p.to_string_lossy().into_owned());
+        let old_path = delta
+            .old_file()
+            .path()
+            .map(|p| p.to_string_lossy().into_owned());
+
+        if new_path.as_deref() != Some(path) && old_path.as_deref() != Some(path) {
+            continue;
+        }
+
+        let resolved_path = new_path
+            .clone()
+            .or_else(|| old_path.clone())
+            .unwrap_or_default();
+        let is_binary = delta.flags().is_binary();
+        let hunks = if is_binary {
+            Vec::new()
+        } else {
+            collect_hunks(&diff, index)?
+        };
+
+        return Ok(FileDiff {
+            old_path: old_path.filter(|old| Some(old.as_str()) != new_path.as_deref()),
+            path: resolved_path,
+            status: map_status(delta.status()),
+            is_binary,
+            hunks,
+        });
+    }
+
+    Err(AppError::NotFound(format!(
+        "file '{path}' was not changed by this commit"
+    )))
+}
+
+/// Convert a libgit2 diff line origin character to a [`DiffLineKind`].
+fn line_kind(origin: char) -> DiffLineKind {
+    match origin {
+        '+' | '>' => DiffLineKind::Addition,
+        '-' | '<' => DiffLineKind::Deletion,
+        _ => DiffLineKind::Context,
+    }
+}
+
+/// Extract the hunks and lines for the delta at `index`.
+fn collect_hunks(diff: &Diff<'_>, index: usize) -> AppResult<Vec<DiffHunk>> {
+    let patch = match git2::Patch::from_diff(diff, index)? {
+        Some(patch) => patch,
+        None => return Ok(Vec::new()),
+    };
+
+    let mut hunks = Vec::new();
+    for hunk_index in 0..patch.num_hunks() {
+        let (hunk, line_count) = patch.hunk(hunk_index)?;
+        let header = String::from_utf8_lossy(hunk.header())
+            .trim_end()
+            .to_string();
+
+        let mut lines = Vec::new();
+        for line_index in 0..line_count {
+            let line = patch.line_in_hunk(hunk_index, line_index)?;
+            lines.push(DiffLine {
+                kind: line_kind(line.origin()),
+                content: String::from_utf8_lossy(line.content())
+                    .trim_end_matches('\n')
+                    .to_string(),
+                old_lineno: line.old_lineno(),
+                new_lineno: line.new_lineno(),
+            });
+        }
+
+        hunks.push(DiffHunk { header, lines });
+    }
+
+    Ok(hunks)
 }

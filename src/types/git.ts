@@ -59,6 +59,32 @@ export interface CommitGraph {
   head: string | null;
 }
 
+/** The role of a single line within a unified diff. */
+export type DiffLineKind = 'context' | 'addition' | 'deletion';
+
+/** A single line of a unified diff. */
+export interface DiffLine {
+  kind: DiffLineKind;
+  content: string;
+  oldLineno: number | null;
+  newLineno: number | null;
+}
+
+/** A contiguous hunk of changes within a file diff. */
+export interface DiffHunk {
+  header: string;
+  lines: DiffLine[];
+}
+
+/** The full unified diff for a single file within a commit. */
+export interface FileDiff {
+  path: string;
+  oldPath: string | null;
+  status: FileStatus;
+  isBinary: boolean;
+  hunks: DiffHunk[];
+}
+
 /** The nature of a change to a file within a diff. */
 export type FileStatus =
   | 'added'

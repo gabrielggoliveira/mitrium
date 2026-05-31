@@ -11,6 +11,7 @@ import type {
   CommitDetail,
   CommitGraph,
   ErrorKind,
+  FileDiff,
   RepositoryInfo,
 } from '@/types/git';
 
@@ -108,4 +109,9 @@ export function checkoutBranch(name: string): Promise<void> {
 /** Fetch full details for a commit by id. */
 export function commitDetails(id: string): Promise<CommitDetail> {
   return invoke<CommitDetail>('commit_details', { id });
+}
+
+/** Fetch the unified diff for a single file within a commit. */
+export function fileDiff(commitId: string, path: string): Promise<FileDiff> {
+  return invoke<FileDiff>('file_diff', { commitId, path });
 }

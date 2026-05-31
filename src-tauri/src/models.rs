@@ -158,6 +158,58 @@ pub struct CommitDetail {
     pub total_deletions: usize,
 }
 
+/// The role of a single line within a unified diff.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DiffLineKind {
+    /// Unchanged context line present on both sides.
+    Context,
+    /// A line added on the new side.
+    Addition,
+    /// A line removed from the old side.
+    Deletion,
+}
+
+/// A single line of a unified diff.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiffLine {
+    /// Whether the line is context, an addition or a deletion.
+    pub kind: DiffLineKind,
+    /// Line content without the leading origin marker. May include a newline.
+    pub content: String,
+    /// Line number on the old side, if applicable.
+    pub old_lineno: Option<u32>,
+    /// Line number on the new side, if applicable.
+    pub new_lineno: Option<u32>,
+}
+
+/// A contiguous hunk of changes within a file diff.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiffHunk {
+    /// The hunk header (e.g. `@@ -1,3 +1,4 @@`).
+    pub header: String,
+    /// The lines contained in this hunk.
+    pub lines: Vec<DiffLine>,
+}
+
+/// The full unified diff for a single file within a commit.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FileDiff {
+    /// Current path of the file.
+    pub path: String,
+    /// Previous path, for renames and copies.
+    pub old_path: Option<String>,
+    /// The kind of change.
+    pub status: FileStatus,
+    /// Whether the file is binary (no textual diff available).
+    pub is_binary: bool,
+    /// The diff hunks, in order.
+    pub hunks: Vec<DiffHunk>,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
