@@ -1,0 +1,4 @@
+# Clippy configuration for the Mitrium backend.
+# Keep cognitive complexity reasonable across Git operation helpers.
+cognitive-complexity-threshold = 30
+too-many-arguments-threshold = 8
