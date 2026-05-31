@@ -12,3 +12,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: initialize repository with `.gitignore`, `LICENSE`, `README` skeleton and `CHANGELOG`
 - chore: scaffold Tauri v2 + React + TypeScript + Vite project structure
 - chore: configure ESLint, Prettier, rustfmt, clippy and EditorConfig
+- ci: add GitHub Actions workflow for lint, format, test and Tauri build
