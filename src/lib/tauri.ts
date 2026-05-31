@@ -7,6 +7,7 @@ import { invoke } from '@tauri-apps/api/core';
 
 import type {
   AppError,
+  BranchInfo,
   CommitGraph,
   ErrorKind,
   RepositoryInfo,
@@ -76,4 +77,29 @@ export function currentRepository(): Promise<RepositoryInfo | null> {
 /** Fetch the commit graph for the active repository. */
 export function commitGraph(limit?: number): Promise<CommitGraph> {
   return invoke<CommitGraph>('commit_graph', { limit: limit ?? null });
+}
+
+/** List local and remote-tracking branches. */
+export function listBranches(): Promise<BranchInfo[]> {
+  return invoke<BranchInfo[]>('list_branches');
+}
+
+/** Create a new branch from a revspec or from `HEAD`. */
+export function createBranch(name: string, target?: string): Promise<void> {
+  return invoke('create_branch', { name, target: target ?? null });
+}
+
+/** Rename a local branch. */
+export function renameBranch(oldName: string, newName: string): Promise<void> {
+  return invoke('rename_branch', { oldName, newName });
+}
+
+/** Delete a local branch. */
+export function deleteBranch(name: string): Promise<void> {
+  return invoke('delete_branch', { name });
+}
+
+/** Check out a branch, updating the working tree and `HEAD`. */
+export function checkoutBranch(name: string): Promise<void> {
+  return invoke('checkout_branch', { name });
 }

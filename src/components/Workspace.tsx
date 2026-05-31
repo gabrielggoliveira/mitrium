@@ -1,8 +1,10 @@
 import { ChevronLeft, GitBranch, RefreshCw } from 'lucide-react';
 import { useEffect } from 'react';
 
+import { BranchSidebar } from '@/components/branches/BranchSidebar';
 import { CommitGraph } from '@/components/graph/CommitGraph';
 import { Button } from '@/components/ui/button';
+import { useBranchStore } from '@/stores/branchStore';
 import { useGraphStore } from '@/stores/graphStore';
 import { useRepositoryStore } from '@/stores/repositoryStore';
 
@@ -12,6 +14,7 @@ export function Workspace(): JSX.Element {
   const close = useRepositoryStore((state) => state.close);
   const loadGraph = useGraphStore((state) => state.load);
   const resetGraph = useGraphStore((state) => state.reset);
+  const loadBranches = useBranchStore((state) => state.load);
   const loading = useGraphStore((state) => state.loading);
 
   const repoPath = current?.path;
@@ -19,13 +22,19 @@ export function Workspace(): JSX.Element {
   useEffect(() => {
     if (repoPath) {
       void loadGraph();
+      void loadBranches();
     }
     return () => resetGraph();
-  }, [repoPath, loadGraph, resetGraph]);
+  }, [repoPath, loadGraph, loadBranches, resetGraph]);
 
   if (!current) {
     return <></>;
   }
+
+  const refresh = (): void => {
+    void loadGraph();
+    void loadBranches();
+  };
 
   return (
     <div className="flex h-full w-full flex-col">
@@ -52,7 +61,7 @@ export function Workspace(): JSX.Element {
           variant="ghost"
           size="icon"
           className="ml-auto"
-          onClick={() => void loadGraph()}
+          onClick={refresh}
           disabled={loading}
           aria-label="Refresh"
         >
@@ -60,9 +69,14 @@ export function Workspace(): JSX.Element {
         </Button>
       </header>
 
-      <main className="min-h-0 flex-1">
-        <CommitGraph />
-      </main>
+      <div className="flex min-h-0 flex-1">
+        <aside className="w-64 shrink-0 border-r border-border">
+          <BranchSidebar />
+        </aside>
+        <main className="min-w-0 flex-1">
+          <CommitGraph />
+        </main>
+      </div>
     </div>
   );
 }

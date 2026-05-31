@@ -16,6 +16,7 @@ const baseState: RepositoryState = {
   initialize: vi.fn(),
   open: vi.fn(),
   clone: vi.fn(),
+  refresh: vi.fn(),
   forget: vi.fn(),
   close: vi.fn(),
   clearError: vi.fn(),

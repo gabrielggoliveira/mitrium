@@ -33,6 +33,8 @@ export interface RepositoryState {
     username?: string;
     password?: string;
   }) => Promise<void>;
+  /** Re-fetch information about the active repository (e.g. after checkout). */
+  refresh: () => Promise<void>;
   /** Remove a repository from the recents list. */
   forget: (path: string) => Promise<void>;
   /** Close the active repository, returning to the welcome screen. */
@@ -84,6 +86,15 @@ export const useRepositoryStore = create<RepositoryState>((set) => ({
       set({ current: info, recents, loading: false });
     } catch (error) {
       set({ error: errorMessage(error), loading: false });
+    }
+  },
+
+  refresh: async () => {
+    try {
+      const info = await currentRepository();
+      set({ current: info });
+    } catch (error) {
+      set({ error: errorMessage(error) });
     }
   },
 

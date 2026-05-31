@@ -59,6 +59,18 @@ export interface CommitGraph {
   head: string | null;
 }
 
+/** Information about a single branch (local or remote-tracking). */
+export interface BranchInfo {
+  name: string;
+  fullName: string;
+  isHead: boolean;
+  isRemote: boolean;
+  upstream: string | null;
+  ahead: number;
+  behind: number;
+  targetId: string | null;
+}
+
 /** A repository the user has opened before, persisted across sessions. */
 export interface RecentRepository {
   path: string;

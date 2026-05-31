@@ -20,3 +20,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add commit graph data fetching with reference decorations (backend)
 - feat: render the commit graph with branch lanes in SVG (frontend)
 - feat: add branch list, create, rename, delete and checkout commands (backend)
+- feat: add branch sidebar UI with create, rename, delete and checkout
