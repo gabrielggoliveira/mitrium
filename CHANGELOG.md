@@ -15,3 +15,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci: add GitHub Actions workflow for lint, format, test and Tauri build
 - feat: add `AppError` type with serializable error kinds and conversions
 - feat: add repository open and clone backend commands with credential support
+- feat: add recent repositories persistence via the Tauri store plugin
