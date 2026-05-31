@@ -4,6 +4,8 @@
 //! exposed to the React frontend. The binary crate ([`main`](../main/index.html))
 //! is a thin wrapper around [`run`].
 
+pub mod error;
+
 /// Build and run the Tauri application.
 ///
 /// Registers the plugins and command handlers, then blocks until the main
