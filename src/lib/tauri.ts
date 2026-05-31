@@ -5,7 +5,12 @@
  */
 import { invoke } from '@tauri-apps/api/core';
 
-import type { AppError, ErrorKind, RepositoryInfo } from '@/types/git';
+import type {
+  AppError,
+  CommitGraph,
+  ErrorKind,
+  RepositoryInfo,
+} from '@/types/git';
 
 const ERROR_KINDS: readonly ErrorKind[] = [
   'notFound',
@@ -66,4 +71,9 @@ export function cloneRepository(args: {
 /** Return information about the active repository, if any. */
 export function currentRepository(): Promise<RepositoryInfo | null> {
   return invoke<RepositoryInfo | null>('current_repository');
+}
+
+/** Fetch the commit graph for the active repository. */
+export function commitGraph(limit?: number): Promise<CommitGraph> {
+  return invoke<CommitGraph>('commit_graph', { limit: limit ?? null });
 }

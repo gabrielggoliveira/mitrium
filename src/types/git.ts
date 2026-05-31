@@ -31,6 +31,34 @@ export interface RepositoryInfo {
   headDetached: boolean;
 }
 
+/** The category of a reference decorating a commit. */
+export type RefKind = 'localBranch' | 'remoteBranch' | 'tag' | 'head';
+
+/** A reference label attached to a commit node. */
+export interface RefLabel {
+  name: string;
+  kind: RefKind;
+  isHead: boolean;
+}
+
+/** A single commit node in the commit graph. */
+export interface GraphCommit {
+  id: string;
+  shortId: string;
+  summary: string;
+  authorName: string;
+  authorEmail: string;
+  timestampMs: number;
+  parents: string[];
+  refs: RefLabel[];
+}
+
+/** The full commit graph for a repository. */
+export interface CommitGraph {
+  commits: GraphCommit[];
+  head: string | null;
+}
+
 /** A repository the user has opened before, persisted across sessions. */
 export interface RecentRepository {
   path: string;
