@@ -16,3 +16,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add `AppError` type with serializable error kinds and conversions
 - feat: add repository open and clone backend commands with credential support
 - feat: add recent repositories persistence via the Tauri store plugin
+- feat: add welcome screen with open, clone and recent repositories UI
