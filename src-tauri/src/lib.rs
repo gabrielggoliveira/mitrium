@@ -25,6 +25,7 @@ pub fn run() {
             commands::repository::open_repository,
             commands::repository::clone_repository,
             commands::repository::current_repository,
+            commands::graph::commit_graph,
         ])
         .run(tauri::generate_context!());
 

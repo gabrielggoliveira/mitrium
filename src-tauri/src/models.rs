@@ -6,6 +6,64 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The kind of reference decorating a commit in the graph.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum RefKind {
+    /// A local branch (`refs/heads/*`).
+    LocalBranch,
+    /// A remote-tracking branch (`refs/remotes/*`).
+    RemoteBranch,
+    /// A tag (`refs/tags/*`).
+    Tag,
+    /// The symbolic `HEAD` reference.
+    Head,
+}
+
+/// A reference label attached to a commit node.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RefLabel {
+    /// Human-readable short name (e.g. `main`, `origin/main`, `v1.0`).
+    pub name: String,
+    /// The category of the reference.
+    pub kind: RefKind,
+    /// Whether this reference is the currently checked-out `HEAD`.
+    pub is_head: bool,
+}
+
+/// A single commit node for the commit graph.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GraphCommit {
+    /// Full 40-character commit hash.
+    pub id: String,
+    /// Abbreviated commit hash.
+    pub short_id: String,
+    /// First line of the commit message.
+    pub summary: String,
+    /// Author display name.
+    pub author_name: String,
+    /// Author email address.
+    pub author_email: String,
+    /// Author time in epoch milliseconds.
+    pub timestamp_ms: i64,
+    /// Parent commit hashes, in order.
+    pub parents: Vec<String>,
+    /// References pointing at this commit.
+    pub refs: Vec<RefLabel>,
+}
+
+/// The full commit graph for a repository.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CommitGraph {
+    /// Commits ordered topologically, newest first.
+    pub commits: Vec<GraphCommit>,
+    /// Hash of the commit `HEAD` currently points to, if any.
+    pub head: Option<String>,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

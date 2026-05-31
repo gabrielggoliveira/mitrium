@@ -5,4 +5,5 @@
 //! Git logic free of Tauri types makes it directly unit-testable.
 
 pub mod auth;
+pub mod graph;
 pub mod repository;
