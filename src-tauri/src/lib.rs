@@ -40,6 +40,10 @@ pub fn run() {
             commands::status::unstage_all,
             commands::status::commit_changes,
             commands::status::working_file_diff,
+            commands::remote::list_remotes,
+            commands::remote::fetch_remote,
+            commands::remote::pull_remote,
+            commands::remote::push_remote,
         ])
         .run(tauri::generate_context!());
 

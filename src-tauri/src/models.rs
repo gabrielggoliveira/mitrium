@@ -234,6 +234,34 @@ pub struct WorkingStatus {
     pub unstaged: Vec<StatusEntry>,
 }
 
+/// Progress update emitted during a network remote operation.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RemoteProgress {
+    /// The operation in progress (`fetch`, `pull` or `push`).
+    pub operation: String,
+    /// A human-readable phase label.
+    pub phase: String,
+    /// Objects received/processed so far.
+    pub received: usize,
+    /// Total objects expected, when known.
+    pub total: usize,
+    /// Bytes transferred so far.
+    pub bytes: usize,
+}
+
+/// Outcome of a fetch, pull or push operation.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RemoteOutcome {
+    /// The remote that was operated on.
+    pub remote: String,
+    /// A human-readable summary of what happened.
+    pub message: String,
+    /// Whether the operation changed the local repository state.
+    pub changed: bool,
+}
+
 /// High-level information about an opened repository.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

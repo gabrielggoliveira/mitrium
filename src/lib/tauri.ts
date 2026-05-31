@@ -12,6 +12,7 @@ import type {
   CommitGraph,
   ErrorKind,
   FileDiff,
+  RemoteOutcome,
   RepositoryInfo,
   WorkingStatus,
 } from '@/types/git';
@@ -153,4 +154,53 @@ export function workingFileDiff(
   staged: boolean,
 ): Promise<FileDiff> {
   return invoke<FileDiff>('working_file_diff', { path, staged });
+}
+
+/** Credentials accepted by the remote operations. */
+export interface RemoteCredentials {
+  username?: string;
+  password?: string;
+}
+
+/** List the configured remotes for the active repository. */
+export function listRemotes(): Promise<string[]> {
+  return invoke<string[]>('list_remotes');
+}
+
+/** Fetch updates from a remote. */
+export function fetchRemote(
+  remote: string,
+  credentials: RemoteCredentials = {},
+): Promise<RemoteOutcome> {
+  return invoke<RemoteOutcome>('fetch_remote', {
+    remote,
+    username: credentials.username ?? null,
+    password: credentials.password ?? null,
+  });
+}
+
+/** Pull (fetch + fast-forward) the current branch from a remote. */
+export function pullRemote(
+  remote: string,
+  credentials: RemoteCredentials = {},
+): Promise<RemoteOutcome> {
+  return invoke<RemoteOutcome>('pull_remote', {
+    remote,
+    username: credentials.username ?? null,
+    password: credentials.password ?? null,
+  });
+}
+
+/** Push a local branch to a remote. */
+export function pushRemote(
+  remote: string,
+  branch: string,
+  credentials: RemoteCredentials = {},
+): Promise<RemoteOutcome> {
+  return invoke<RemoteOutcome>('push_remote', {
+    remote,
+    branch,
+    username: credentials.username ?? null,
+    password: credentials.password ?? null,
+  });
 }

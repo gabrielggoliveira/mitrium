@@ -7,5 +7,6 @@ pub mod branch;
 pub mod commit;
 pub mod diff;
 pub mod graph;
+pub mod remote;
 pub mod repository;
 pub mod status;

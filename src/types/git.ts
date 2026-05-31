@@ -59,6 +59,22 @@ export interface CommitGraph {
   head: string | null;
 }
 
+/** Progress update emitted during a network remote operation. */
+export interface RemoteProgress {
+  operation: string;
+  phase: string;
+  received: number;
+  total: number;
+  bytes: number;
+}
+
+/** Outcome of a fetch, pull or push operation. */
+export interface RemoteOutcome {
+  remote: string;
+  message: string;
+  changed: boolean;
+}
+
 /** A single entry in the working directory status. */
 export interface StatusEntry {
   path: string;

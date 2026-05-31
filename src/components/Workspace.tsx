@@ -10,6 +10,7 @@ import { BranchSidebar } from '@/components/branches/BranchSidebar';
 import { CommitDetailsPanel } from '@/components/commit/CommitDetailsPanel';
 import { DiffViewer } from '@/components/diff/DiffViewer';
 import { CommitGraph } from '@/components/graph/CommitGraph';
+import { RemoteBar } from '@/components/remote/RemoteBar';
 import { StagingPanel } from '@/components/staging/StagingPanel';
 import { WorkingDiffViewer } from '@/components/staging/WorkingDiffViewer';
 import { Button } from '@/components/ui/button';
@@ -101,10 +102,13 @@ export function Workspace(): JSX.Element {
           </button>
         </div>
 
+        <div className="ml-auto flex items-center gap-2">
+          <RemoteBar />
+        </div>
+
         <Button
           variant="ghost"
           size="icon"
-          className="ml-auto"
           onClick={refresh}
           disabled={loading}
           aria-label="Refresh"
