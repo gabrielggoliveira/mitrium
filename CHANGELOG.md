@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - chore: initialize repository with `.gitignore`, `LICENSE`, `README` skeleton and `CHANGELOG`
+- chore: scaffold Tauri v2 + React + TypeScript + Vite project structure
